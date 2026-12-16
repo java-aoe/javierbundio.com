@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Javier Bundio</title>
+<meta name="claude:search" content="Sitio personal de un antropólogo e investigador: inicio, investigación, publicaciones con enlaces, trabajo en consultoría de análisis de redes y contacto. Una sola página sobria de fondo blanco con detalles en azul oscuro y celeste y un pequeño diagrama de red. Es un sitio web académico, una página de perfil o un portfolio de investigador.">
+<meta name="description" content="Javier Bundio, antropólogo. Investigador del CONICET en el Instituto de Investigaciones Gino Germani (UBA). Fútbol, hinchadas, racismo, militancia y análisis de redes sociales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f141b);--ink:light-dark(#1a1f26,#e8ecf1);--soft:light-dark(#5b6573,#9aa6b4);--navy:light-dark(#0f2a4a,#cfe0f2);--cel:light-dark(#2e7cc0,#7db8e8);--panel:light-dark(#f4f7fb,#161d27);--rule:light-dark(#dfe5ec,#26303c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cel);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--cel);outline-offset:2px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.1;margin:0;color:var(--navy);font-weight:600}
+h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:22px;padding-bottom:12px;border-bottom:2px solid var(--cel);display:inline-block}
+h3{font-size:19px;margin:30px 0 8px}
+.band{padding-block:clamp(36px,5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1080px;margin:0 auto}
+section+section{border-top:1px solid var(--rule)}
+p{max-width:70ch;margin:0 0 14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .in{display:flex;align-items:center;gap:18px;padding:8px max(5vw,16px);flex-wrap:wrap;max-width:none}
+nav b{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:19px;margin-right:auto}
+nav b a{color:var(--navy);text-decoration:none}
+nav .links{display:flex;gap:2px;overflow-x:auto}
+nav .links a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:6px;font-size:15px;font-weight:500}
+nav .links a:hover{color:var(--navy);background:var(--panel)}
+.hero{border-bottom:1px solid var(--rule)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,60px);margin-bottom:10px}
+.hero .role{font-size:clamp(18px,1.8vw,21px);color:var(--navy);font-weight:500;margin-bottom:16px}
+.hero .lead{color:var(--soft);font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;padding:0;list-style:none}
+.facts li{border-left:3px solid var(--cel);padding-left:12px;font-size:15px;line-height:1.35}
+.facts b{display:block;color:var(--navy);font-weight:600}
+.hero svg{width:100%;max-width:380px;height:auto;display:block;justify-self:end}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:260px;justify-self:start}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:22px}
+.card{border:1px solid var(--rule);border-radius:8px;padding:20px 22px;background:var(--bg)}
+.card h3{margin-top:0}
+.card p:last-child{margin-bottom:0}
+ul.topics{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+ul.topics li{background:var(--panel);color:var(--navy);border-radius:4px;padding:5px 12px;font-size:14.5px;font-weight:500}
+.pubs{list-style:none;padding:0;margin:0}
+.pubs li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--rule)}
+.pubs .y{font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums}
+.pubs i{font-style:italic}
+.pubs .n{color:var(--soft);font-size:14.5px}
+.book{display:grid;grid-template-columns:110px minmax(0,1fr);gap:22px;align-items:start;border:1px solid var(--rule);border-left:4px solid var(--navy);border-radius:6px;padding:22px;margin-bottom:8px}
+.cover{aspect-ratio:2/3;background:var(--navy);color:var(--bg);border-radius:3px;padding:11px;font:600 13px/1.2 "Source Serif 4",Georgia,serif;display:flex;flex-direction:column;justify-content:space-between}
+@media(max-width:520px){.book{grid-template-columns:minmax(0,1fr)}.cover{width:100px}}
+.nt{background:var(--panel)}
+.contact dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 28px;margin:0;font-size:17px}
+.contact dt{color:var(--soft)}
+.contact dd{margin:0;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px;padding:22px max(5vw,16px)}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <b><a href="#inicio">Javier Bundio</a></b>
+  <div class="links">
+    <a href="#investigacion">Investigación</a>
+    <a href="#publicaciones">Publicaciones</a>
+    <a href="#network-thinking">Network Thinking</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</div></nav>
+
+<header class="hero band" id="inicio"><div class="in">
+  <div>
+    <h1>Javier Bundio</h1>
+    <p class="role">Antropólogo · Investigador del CONICET</p>
+    <p class="lead">Estudio el fútbol argentino desde la antropología: los cantos de las hinchadas, el racismo y la militancia. También aplico el análisis de redes sociales a organizaciones en Network Thinking.</p>
+    <ul class="facts">
+      <li><b>Doctor en Ciencias Sociales</b>Universidad de Buenos Aires</li>
+      <li><b>Investigador Asistente</b>CONICET</li>
+      <li><b>Sede de trabajo</b>Instituto de Investigaciones Gino Germani, UBA</li>
+    </ul>
+  </div>
+  <svg viewBox="0 0 360 300" role="img" aria-label="Diagrama sobrio de una red de nodos conectados">
+    <g stroke="var(--rule)" stroke-width="1.4" fill="none">
+      <path d="M60 70 L150 40 L250 80 L310 150 L260 240 L150 260 L60 200 Z"/>
+      <path d="M60 70 L150 140 L250 80 M150 40 L150 140 L310 150 M60 200 L150 140 L260 240 M150 260 L150 140"/>
+    </g>
+    <g stroke="var(--cel)" stroke-width="2" fill="none"><path d="M150 140 L250 80 L310 150 L150 140 L60 200"/></g>
+    <g fill="var(--bg)" stroke="var(--navy)" stroke-width="2.2">
+      <circle cx="60" cy="70" r="9"/><circle cx="150" cy="40" r="8"/><circle cx="310" cy="150" r="10"/><circle cx="260" cy="240" r="8"/><circle cx="150" cy="260" r="9"/>
+    </g>
+    <g fill="var(--navy)"><circle cx="150" cy="140" r="15"/><circle cx="250" cy="80" r="10"/><circle cx="60" cy="200" r="10"/></g>
+    <circle cx="150" cy="140" r="6" fill="var(--cel)"/>
+  </svg>
+</div></header>
+
+<section class="band" id="investigacion"><div class="in">
+  <h2>Investigación</h2>
+  <p>Hago antropología del deporte. Estudio cómo se construyen las identidades y las otredades en el fútbol argentino: los cantos de las hinchadas, los procesos de racialización y las estrategias con que los hinchas organizados disputan el racismo. Combino trabajo etnográfico con análisis de redes sociales, métodos cualitativos y cuantitativos.</p>
+  <ul class="topics" aria-label="Temas">
+    <li>Cantos de cancha</li><li>Racismo y discriminación</li><li>Hinchas antifascistas</li><li>Militancia y fútbol</li><li>Rivalidades y alianzas entre hinchadas</li><li>Violencia</li><li>Análisis de redes sociales</li>
+  </ul>
+  <div class="cols">
+    <div class="card">
+      <h3>Formación</h3>
+      <p>Doctor en Ciencias Sociales, Universidad de Buenos Aires (2017). Licenciado en Ciencias Antropológicas, Universidad de Buenos Aires (2011).</p>
+    </div>
+    <div class="card">
+      <h3>Dónde trabajo</h3>
+      <p>Investigador Asistente del CONICET con sede en el Instituto de Investigaciones Gino Germani, Facultad de Ciencias Sociales, Universidad de Buenos Aires.</p>
+    </div>
+    <div class="card">
+      <h3>Proyecto actual</h3>
+      <p>“Mujeres, poder y política: hinchas y jugadoras disputando derechos en el fútbol argentino”. Proyecto PICT 2025–2027, dirigido por Verónica Moreira.</p>
+    </div>
+    <div class="card">
+      <h3>Docencia</h3>
+      <p>Profesor titular de la Diplomatura universitaria en Análisis de Redes Sociales de SportsData Campus y la Universidad Católica de Murcia, desde 2020.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="publicaciones"><div class="in">
+  <h2>Publicaciones</h2>
+
+  <div class="book">
+    <div class="cover" aria-hidden="true"><span>La identidad se forja en el tablón</span><span style="font-weight:500">Bundio · CLACSO</span></div>
+    <div>
+      <h3 style="margin-top:0">La identidad se forja en el tablón</h3>
+      <p>Masculinidad, etnicidad y discriminación en los cantos de las hinchadas argentinas. Buenos Aires: CLACSO / IIGG-UBA, 2020.</p>
+      <p><a href="https://biblioteca-repositorio.clacso.edu.ar/libreria_cm_archivos/pdf_2362.pdf">Descargar el libro (PDF, acceso abierto)</a></p>
+    </div>
+  </div>
+
+  <h3>Libros</h3>
+  <ul class="pubs">
+    <li><span class="y">2020</span><span><i>La identidad se forja en el tablón. Masculinidad, etnicidad y discriminación en los cantos de las hinchadas argentinas.</i> Buenos Aires: CLACSO. <a href="https://biblioteca-repositorio.clacso.edu.ar/libreria_cm_archivos/pdf_2362.pdf">PDF</a></span></li>
+    <li><span class="y">2011</span><span><i>Duelo en las gradas: la ideología de grupo desplegada en el canto de una hinchada de fútbol.</i> Editorial Académica Española.</span></li>
+  </ul>
+
+  <h3>Artículos en revistas</h3>
+  <ul class="pubs">
+    <li><span class="y">2026</span><span>“El aliento en disputa: racismo y antirracismo en las hinchadas del fútbol argentino”. <i>Ludopédio</i>.</span></li>
+    <li><span class="y">2025</span><span>“Hinchas antifascistas argentinos: reflexiones sobre prácticas de resistencia, cultura del aguante y compromiso social”. <i>Revista Conflicto Social</i>.</span></li>
+    <li><span class="y">2024</span><span>“El sutil problema del racismo en el fútbol argentino”. <i>Ludopédio</i>.</span></li>
+    <li><span class="y">2024</span><span>“Sociedades Anónimas Deportivas en Argentina: una reedición de un viejo debate”, con D. Ibarrola y V. Moreira. <i>Ludopédio</i>.</span></li>
+    <li><span class="y">2018</span><span>“Astro Empires: entre la estrategia utilitaria y el potlatch galáctico. Comunidades, prestigio y guerra en un juego online”. <i>Lúdicamente</i>.</span></li>
+    <li><span class="y">2017</span><span>“La construcción del otro en el fútbol. Identidad y alteridad en los cantos de las hinchadas argentinas”. <i>Cuadernos de Antropología Social</i>, 47, 195–212. <a href="https://hdl.handle.net/11336/74477">CONICET Digital</a></span></li>
+    <li><span class="y">2017</span><span>“Cantos, aliento e hinchadas en el fútbol”. <i>Épocas. Revista de Ciencias Sociales y Crítica Cultural</i>.</span></li>
+    <li><span class="y">2014</span><span>“Redes de rivalidades y alianzas entre grupos de simpatizantes en Argentina”. <i>Revista del Museo de Antropología</i>, 7(2).</span></li>
+    <li><span class="y">2014</span><span>“Rivalidad, juego y disputa: prácticas de aliento entre hinchas de fútbol en Argentina”, con V. Moreira. <i>Lúdicamente</i>, 6(3).</span></li>
+    <li><span class="y">2014</span><span>“The Barras Bravas Dataset”. <i>Connections</i>, 34(1).</span></li>
+    <li><span class="y">2013</span><span>“Redes negativas: el pequeño mundo de las hinchadas de fútbol”. <i>Redes. Revista Hispana para el Análisis de Redes Sociales</i>, 24(2), 109–134. <a href="https://doi.org/10.5565/rev/redes.448">DOI</a></span></li>
+    <li><span class="y">2013</span><span>“El hinchismo como ideología radical”. <i>Kula. Antropólogos del Atlántico Sur</i>, 8, 60–68. <a href="https://hdl.handle.net/11336/26203">CONICET Digital</a></span></li>
+    <li><span class="y">2012</span><span>“‘El enemigo de mi enemigo es mi amigo’. Explorando los conflictos y las alianzas entre hinchadas de fútbol”. <i>Lecturas: Educación Física y Deportes</i>, 17(167).</span></li>
+    <li><span class="y">2011</span><span>“Estudiando el canto de una hinchada de fútbol mediante autómatas celulares”. <i>Lecturas: Educación Física y Deportes</i>, 16(159).</span></li>
+    <li><span class="y">2011</span><span>“Conflictos y alianzas entre hinchadas argentinas: apuntes metodológicos para el testeo de hipótesis mediante Análisis de Redes Sociales”. <i>Lecturas: Educación Física y Deportes</i>, 16(155).</span></li>
+    <li><span class="y">2007</span><span>“Exploraciones en fútbol y redes sociales. Análisis del desempeño deportivo durante la Eurocopa 2004”. <i>Redes. Revista Hispana para el Análisis de Redes Sociales</i>, 13(2).</span></li>
+  </ul>
+
+  <h3>Capítulos de libro</h3>
+  <ul class="pubs">
+    <li><span class="y">2026</span><span>“Racismo en los cantos de cancha: actuaciones culturales y pactos ficcionales en el fútbol argentino”. En <i>Futebol: Cultura, Política e Sociedade</i>. Brasília: ABA Publicações. <span class="n">En prensa.</span></span></li>
+    <li><span class="y">2025</span><span>“Reflexiones sobre racismo, identidad y fútbol en Argentina”. En <i>Negritudes y fútbol en América Latina</i>. Editora UFMG.</span></li>
+    <li><span class="y">2025</span><span>“Redes híbridas e inteligência artificial: a nova arquitetura do trabalho organizacional”, con I. García. En <i>RH e Tecnologia – Como pensam as lideranças?</i> São Paulo: UICLAP.</span></li>
+    <li><span class="y">2025</span><span>“Sociedades Anónimas Deportivas en Argentina: una reedición de un viejo debate”, con D. Ibarrola y V. Moreira. En <i>¿SADP? ¡No, gracias!</i> Valdivia: Matecido Amargo.</span></li>
+    <li><span class="y">2022</span><span>“Los cantitos de cancha: ¿folklore de cancha o práctica discriminatoria?”. En <i>Deporte en agenda</i>. San Martín: UNSAM.</span></li>
+    <li><span class="y">2018</span><span>“Seis pases para el gol. La ciencia de las redes en la era del fútbol”, con M. Conde. En <i>La vida en redes</i>. UNTREF / MediaLab.</span></li>
+    <li><span class="y">2018</span><span>“Cantos discriminatorios en el fútbol argentino. Diagnóstico y posibles soluciones”. En B. Mora Pereyra (ed.), <i>Encontrando el futuro de los estudios sociales y culturales sobre deporte</i>. Montevideo: Universidad de la República.</span></li>
+    <li><span class="y">2016</span><span>“Un análisis del contenido y la melodía de los cantos de cancha desde sus orígenes hasta las tendencias actuales”. En A. Levoratti y V. Moreira (eds.), <i>Deporte, cultura y sociedad</i>. Buenos Aires: Ediciones Godot.</span></li>
+    <li><span class="y">2016</span><span>“Cinque argomenti a favore dell’unità delle scienze”. En A. Marradi (ed.), <i>Oltre il complesso d’inferiorità</i>. Roma: Franco Angeli.</span></li>
+  </ul>
+
+  <h3>Datos, tesis y divulgación</h3>
+  <ul class="pubs">
+    <li><span class="y">2025</span><span>Relevamiento de datos reticulares de relaciones de rivalidad y alianza entre grupos de hinchas militantes en Argentina, 2020–2024. Conjunto de datos. <a href="https://hdl.handle.net/11336/256531">CONICET Digital</a></span></li>
+    <li><span class="y">2021</span><span>“Racismo y xenofobia en los cantos de las hinchadas argentinas”. Informe para FARE Network y Salvemos al Fútbol.</span></li>
+    <li><span class="y">2018</span><span>“Los gritos políticos de la tribuna popular” y “La tramposa lógica del hincha”. <i>Revista Ñ</i>.</span></li>
+    <li><span class="y">2017</span><span><i>Hinchadas y otredades radicales. Un estudio antropológico de los cantos en los estadios de fútbol.</i> Tesis de doctorado, Universidad de Buenos Aires.</span></li>
+  </ul>
+</div></section>
+
+<section class="band nt" id="network-thinking"><div class="in">
+  <h2>Network Thinking</h2>
+  <p>Network Thinking es una empresa de tecnología y estrategia especializada en mapear y analizar redes de actores, dentro y fuera de las organizaciones, con oficinas en Río de Janeiro y Buenos Aires. Ahí llevo la antropología y el análisis de redes al trabajo con empresas.</p>
+  <div class="cols">
+    <div class="card">
+      <h3>Stakeholders Mapper</h3>
+      <p>Mapea el ecosistema de actores alrededor de un tema, una marca o una crisis a partir de información pública en la web: quiénes influyen, cómo se conectan y qué narrativas circulan.</p>
+    </div>
+    <div class="card">
+      <h3>Workforce Mapper</h3>
+      <p>Plataforma de People Analytics y Análisis de Redes Organizacionales (ONA) que muestra cómo colaboran realmente las personas, dónde está el conocimiento crítico y cómo cambia el trabajo con la inteligencia artificial.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contacto"><div class="in">
+  <h2>Contacto</h2>
+  <dl>
+    <dt>Correo</dt><dd><a href="mailto:jbundio@gmail.com">jbundio@gmail.com</a></dd>
+    <dt>Instagram</dt><dd><a href="https://www.instagram.com/javierbundio/">@javierbundio</a></dd>
+    <dt>CONICET</dt><dd><a href="https://bicyt.conicet.gov.ar/fichas/persona/en/29020">Perfil de investigador</a></dd>
+  </dl>
+</div></section>
+<footer><div class="in" style="max-width:1080px;margin:0 auto">© 2026 Javier Bundio</div></footer>
+
+</body>
+</html>
